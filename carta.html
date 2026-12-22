@@ -25,7 +25,7 @@ p{font:15px/1.95 Arial,sans-serif;margin:15px 0;color:#465447}
 .reveal-btn:hover,.music-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .music-btn{background:linear-gradient(135deg,#e8c77e,#b88942);border:0;color:#24392f}
 .extra{max-height:0;opacity:0;overflow:hidden;transform:translateY(12px);transition:max-height .8s ease,opacity .6s ease,transform .7s ease}
-.extra.show{max-height:300px;opacity:1;transform:translateY(0)}
+.extra.show{max-height:1200px;opacity:1;transform:translateY(0)}
 .extra-note{margin-top:17px;padding:20px 22px;border:1px solid #e8c77e88;border-radius:14px;background:#fff9ed;color:#465447;text-align:center;box-shadow:0 12px 28px #0003}
 .extra-note .small{font:10px Arial,sans-serif;letter-spacing:3px;color:#a67a35}
 .extra-note p{margin:12px 0 4px}
@@ -44,38 +44,22 @@ p{font:15px/1.95 Arial,sans-serif;margin:15px 0;color:#465447}
 }
 
 
-/* Ajuste de personajes y diseño adaptable */
-.characters{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.characters img{position:absolute;height:auto;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
-.characters .dragons{width:clamp(135px,17vw,215px);left:max(12px,calc((100vw - 980px)/2));top:50%;transform:translateY(-50%)}
-.characters .birds{width:clamp(135px,17vw,215px);right:max(12px,calc((100vw - 980px)/2));top:50%;transform:translateY(-50%)}
-.card,.wrap{position:relative;z-index:1}
+/* Ajustes finales para que el mensaje completo se lea en móvil */
+.characters{z-index:0!important}
+.wrap{position:relative;z-index:1}
+.extra{overflow:hidden}
+.extra.show{max-height:1200px!important}
+.extra-note{height:auto;overflow:visible;overflow-wrap:anywhere}
+.extra-note p{line-height:1.7}
 @media(max-width:700px){
-  body{padding:14px 12px 112px;min-height:100svh}
-  .characters{position:fixed;inset:auto 0 5px;height:88px;z-index:2}
-  .characters .dragons{width:76px;max-height:86px;left:5px;bottom:0;top:auto;transform:none}
-  .characters .birds{width:76px;max-height:86px;right:5px;bottom:0;top:auto;transform:none}
-  .card{width:min(100%,550px);padding:30px 19px;border-radius:22px}
-  .tag{font-size:9px;letter-spacing:2.5px}
-  .orn{font-size:29px;margin:14px}
-  .intro{font-size:14px;line-height:1.65}
-  .hint{font-size:10px;letter-spacing:.7px;line-height:1.5}
-  .footer{font-size:11px}
-  .wrap{width:min(100%,570px)}
-  .paper{padding:28px 21px;border-radius:5px 5px 16px 5px}
-  .paper p{font-size:14px;line-height:1.8}
-  .top{font-size:9px;letter-spacing:2.5px}
-  .extra-note{padding:17px 16px}
-  .music-btn,.reveal-btn{max-width:100%;padding:13px 20px}
+  body{padding:18px 12px 24px;overflow-x:hidden}
+  .wrap{width:100%;max-width:570px}
+  .paper{padding:28px 20px}
+  .characters .dragons{width:68px;max-height:88px;left:3px;top:auto;bottom:3px;transform:none}
+  .characters .birds{width:68px;max-height:88px;right:3px;top:auto;bottom:3px;transform:none}
+  .extra-note{padding:18px 16px;margin-top:14px}
+  .back{position:relative;z-index:2;margin:22px auto 18px;padding-bottom:8px}
 }
-@media(max-width:380px){
-  .characters .dragons{width:64px;max-height:76px;left:2px}
-  .characters .birds{width:64px;max-height:76px;right:2px}
-  .card{padding-left:15px;padding-right:15px}
-  .heart-button{transform:scale(.9);margin-top:20px;margin-bottom:0}
-}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
 </style></head>
 <body>
 <div class="snow" id="snow"></div>
